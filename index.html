@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>hi raya</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <article class="letter" aria-label="A heartfelt letter">
+        <header class="letter-header">
+          <h1>hi raya</h1>
+          <div class="rule"></div>
+        </header>
+
+        <section class="letter-body">
+          <p style="--d: 0ms">
+            idk how to tell you all this without it sounding like one big lie, or like I'm just saying
+            things to get something from you. I know I don't deserve anything from you after what I did,
+            and I understand if you think I am lying or feeling guilty now.
+          </p>
+          <p style="--d: 80ms">
+            peroo, I still wanna say these kasi It's hard to bottle up and I'm never the one to bottle
+            up feelings
+          </p>
+          <p style="--d: 160ms">
+            it hurts to see you at school, not because of you but it's because I keep getting reminded of
+            the way I treated you and the things I did to you. every time I see you it hurts when I know
+            deep within me that I was the reason you got hurt. I regret it, I regret the bad things I did,
+            and I regret how I made you feel. I'm not going to excuse myself or anything; I'm in the wrong
+          </p>
+          <p style="--d: 240ms">
+            I know my words may be light or not worth much to you, I know "sorry" can sound like nothing
+            especially coming from me who already messed up every single time you gave me a chance to make
+            it up to you. but I am not here to try and convince you or force anything. I'm not trying to
+            make you feel bad for me either. I just want you to know that I matured, and I see it now. I
+            see what I ruined and I hate that it took losing you for me to actually realize how important
+            you were to me.
+          </p>
+          <p style="--d: 320ms">
+            I wrote stuff for you in my notes, specially one where I was on a recent trip to a bay I once
+            imagined on how being with you there would be. I wrote things I wanted to tell you but didn't
+            because I didn't wanna bother you or make things worse. but the truth is I still think about
+            you, every where I go; all the beautiful places that I used to tell you I'd bring you to, I
+            went back to every place and it's all linked to you, you're the only one I can think of
+            whenever I do. I still think about how I took you for granted. How I longed and had something
+            real and still managed to mess it up. I think about how it could've been different if I was
+            just better to you from the start, or how I am now.
+          </p>
+          <p style="--d: 400ms">
+            you were my first love. and I'm not saying that in some 'dramatic' way, It's just the truth
+            and I always told you that and that wouldn't change, you're the only person I ever genuinely
+            pictured a whole future with, and that's still the same even now. whenever someone asks me,
+            it's you whenever I answer something different it feels like I'm lying to myself and lying to
+            you. but I know that doesn't mean anything if I didn't act like it when it mattered, that's
+            the part that kills me.
+          </p>
+          <p style="--d: 480ms">
+            I'm sorry for everything I did that hurt you. I'm sorry I became someone you couldn't trust.
+            I'm sorry I made you feel like you weren't enough, or like you weren't safe with me. you
+            didn't deserve any of that
+          </p>
+          <p style="--d: 560ms">
+            I'm not asking you to come back. I'm not asking you to forgive me, and I'm not asking you to
+            reply as well; I just wanted to say this straight. I regret it fully, with everything within
+            me I regret losing you because of my own actions. I looked for more when everything I wanted
+            was already with me. but I'll aways be grateful for the love you gave me, even if I didn't
+            handle it right.
+          </p>
+          <p style="--d: 640ms">
+            I hope one day, if you ever feel okay to talk, even just once, I would love that. not to
+            defend myself nor try to get you back; but to be someone you want to talk to, someone you
+            could talk to and I'll listen to everything.
+          </p>
+          <p style="--d: 720ms">I hope you're doing okay.</p>
+        </section>
+      </article>
+    </main>
+    <script>
+      const letter = document.querySelector(".letter");
+
+      if (letter) {
+        const setSpotlight = (event) => {
+          const rect = letter.getBoundingClientRect();
+          const x = ((event.clientX - rect.left) / rect.width) * 100;
+          const y = ((event.clientY - rect.top) / rect.height) * 100;
+          letter.style.setProperty("--mx", `${x.toFixed(2)}%`);
+          letter.style.setProperty("--my", `${y.toFixed(2)}%`);
+        };
+
+        letter.addEventListener("pointermove", setSpotlight);
+        letter.addEventListener("pointerdown", setSpotlight);
+        letter.addEventListener("pointerleave", () => {
+          letter.style.setProperty("--mx", "50%");
+          letter.style.setProperty("--my", "10%");
+        });
+      }
+
+      const paragraphs = document.querySelectorAll(".letter-body p");
+      if (paragraphs.length) {
+        paragraphs.forEach((paragraph) => {
+          paragraph.addEventListener("click", () => {
+            const wasActive = paragraph.classList.contains("is-active");
+            paragraphs.forEach((item) => item.classList.remove("is-active"));
+            if (!wasActive) {
+              paragraph.classList.add("is-active");
+            }
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
